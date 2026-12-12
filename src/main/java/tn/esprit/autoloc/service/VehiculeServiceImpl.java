@@ -1,10 +1,12 @@
 package tn.esprit.autoloc.service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
@@ -97,6 +99,25 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public VehiculeDTO affecterMaintenanceAvehicule(String description, String immatriculation) {
         return affectationService.affecterMaintenanceAvehicule(description, immatriculation);
+    }
+
+    @Override
+    public List<VehiculeDTO> findVehiculesDisponibles(
+            String ville, CategorieVehicule categorie, LocalDate dateDebut, LocalDate dateFin) {
+        if (ville == null || ville.isBlank()) {
+            throw new IllegalArgumentException("La ville est obligatoire");
+        }
+        if (categorie == null) {
+            throw new IllegalArgumentException("La catégorie du véhicule est obligatoire");
+        }
+        if (dateDebut == null || dateFin == null) {
+            throw new IllegalArgumentException("Les dates de début et de fin sont obligatoires");
+        }
+        if (dateFin.isBefore(dateDebut)) {
+            throw new IllegalArgumentException("La date de fin ne peut pas être antérieure à la date de début");
+        }
+        return vehiculeMapper.toDtoList(
+                vehiculeRepository.findVehiculesDisponibles(ville.trim(), categorie, dateDebut, dateFin));
     }
 
     private void validerVehicule(VehiculeDTO dto) {

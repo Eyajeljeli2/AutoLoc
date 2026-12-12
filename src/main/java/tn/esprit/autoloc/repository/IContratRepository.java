@@ -14,6 +14,16 @@ public interface IContratRepository extends JpaRepository<Contrat, Long> {
 
     Optional<Contrat> findByReservationIdReservation(Long idReservation);
 
+    /**
+     * Requête Keyword (Atelier 9) :
+     * Récupère la liste des contrats d'un client par son nom et son prénom.
+     */
+    List<Contrat> findByReservationClientNomIgnoreCaseAndReservationClientPrenomIgnoreCase(String nom, String prenom);
+
+    /**
+     * Requête JPQL (Atelier 8 & 9) :
+     * Récupère les contrats valides arrivant à échéance dans l'intervalle donné.
+     */
     @Query("SELECT c FROM Contrat c JOIN c.reservation r " +
            "WHERE c.valide = true " +
            "AND r.dateFin BETWEEN :start AND :end " +

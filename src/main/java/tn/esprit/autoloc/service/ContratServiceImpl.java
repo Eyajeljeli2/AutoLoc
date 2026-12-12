@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -83,6 +84,26 @@ public class ContratServiceImpl implements IContratService {
     @Override
     public ContratDTO affecterContratAReservation(LocalDate dateSignature, LocalDate dateDebut, LocalDate dateFin) {
         return affectationService.affecterContratAReservation(dateSignature, dateDebut, dateFin);
+    }
+
+    @Override
+    public List<ContratDTO> findContratsByClientNomAndPrenom(String nom, String prenom) {
+        if (nom == null || nom.isBlank() || prenom == null || prenom.isBlank()) {
+            throw new IllegalArgumentException("Le nom et le prénom du client sont obligatoires");
+        }
+        return contratMapper.toDtoList(
+                contratRepository.findByReservationClientNomIgnoreCaseAndReservationClientPrenomIgnoreCase(
+                        nom.trim(), prenom.trim()));
+    }
+
+    @Override
+    public List<ContratDTO> findContratsArrivantAEcheanceSousNHeures(int heures) {
+        if (heures < 0) {
+            throw new IllegalArgumentException("Le nombre d'heures ne peut pas être négatif");
+        }
+        LocalDate start = LocalDate.now();
+        LocalDate end = LocalDateTime.now().plusHours(heures).toLocalDate();
+        return contratMapper.toDtoList(contratRepository.findContratsArrivantAEcheance(start, end));
     }
 
     private void validerContrat(ContratDTO dto) {

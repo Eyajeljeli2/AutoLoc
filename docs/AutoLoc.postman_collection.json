@@ -2350,6 +2350,325 @@
                                                 ]
                                   }
                               ]
+                 },
+                 {
+                     "name":  "Atelier 9 - Keyword \u0026 JPQL",
+                     "item":  [
+                                  {
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "nom",
+                                                                                    "value":  "Ben Salah"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "prenom",
+                                                                                    "value":  "Ahmed"
+                                                                                }
+                                                                            ],
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/recherches/contrats/client?nom=Ben Salah\u0026prenom=Ahmed",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "recherches",
+                                                                               "contrats",
+                                                                               "client"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+
+                                                                 ]
+                                                  },
+                                      "name":  "[Keyword 1] Contrats d\u0027un client (nom et prenom)",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Statut 200 OK\u0027, function () {",
+                                                                                    "    pm.response.to.have.status(200);",
+                                                                                    "});",
+                                                                                    "pm.test(\u0027Reponse est un tableau JSON\u0027, function () {",
+                                                                                    "    pm.expect(Array.isArray(pm.response.json())).to.be.true;",
+                                                                                    "});"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "dateDebut",
+                                                                                    "value":  "2026-01-01"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "dateFin",
+                                                                                    "value":  "2027-12-31"
+                                                                                }
+                                                                            ],
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/recherches/reservations/client/1/vehicule/1?dateDebut=2026-01-01\u0026dateFin=2027-12-31",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "recherches",
+                                                                               "reservations",
+                                                                               "client",
+                                                                               "1",
+                                                                               "vehicule",
+                                                                               "1"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+
+                                                                 ]
+                                                  },
+                                      "name":  "[Keyword 2] Reservations client/vehicule dateFin entre deux dates DESC",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Statut 200 OK\u0027, function () {",
+                                                                                    "    pm.response.to.have.status(200);",
+                                                                                    "});",
+                                                                                    "pm.test(\u0027Reponse est un tableau JSON\u0027, function () {",
+                                                                                    "    pm.expect(Array.isArray(pm.response.json())).to.be.true;",
+                                                                                    "});"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "montant",
+                                                                                    "value":  "300"
+                                                                                }
+                                                                            ],
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/recherches/agences/contrat-montant-superieur?montant=300",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "recherches",
+                                                                               "agences",
+                                                                               "contrat-montant-superieur"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+
+                                                                 ]
+                                                  },
+                                      "name":  "[Keyword 3] Agences avec contrat montant superieur a un seuil",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Statut 200 OK\u0027, function () {",
+                                                                                    "    pm.response.to.have.status(200);",
+                                                                                    "});",
+                                                                                    "pm.test(\u0027Reponse est un tableau JSON\u0027, function () {",
+                                                                                    "    pm.expect(Array.isArray(pm.response.json())).to.be.true;",
+                                                                                    "});"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "ville",
+                                                                                    "value":  "Tunis"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "categorie",
+                                                                                    "value":  "CITADINE"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "dateDebut",
+                                                                                    "value":  "2026-12-20"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "dateFin",
+                                                                                    "value":  "2026-12-25"
+                                                                                }
+                                                                            ],
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/recherches/vehicules/disponibles?ville=Tunis\u0026categorie=CITADINE\u0026dateDebut=2026-12-20\u0026dateFin=2026-12-25",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "recherches",
+                                                                               "vehicules",
+                                                                               "disponibles"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+
+                                                                 ]
+                                                  },
+                                      "name":  "[JPQL 1] Vehicules disponibles par ville, categorie et periode",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Statut 200 OK\u0027, function () {",
+                                                                                    "    pm.response.to.have.status(200);",
+                                                                                    "});",
+                                                                                    "pm.test(\u0027Reponse est un tableau JSON\u0027, function () {",
+                                                                                    "    pm.expect(Array.isArray(pm.response.json())).to.be.true;",
+                                                                                    "});"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/recherches/agences/chiffre-affaires",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "recherches",
+                                                                               "agences",
+                                                                               "chiffre-affaires"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+
+                                                                 ]
+                                                  },
+                                      "name":  "[JPQL 2] Chiffre d\u0027affaires par agence",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Statut 200 OK\u0027, function () {",
+                                                                                    "    pm.response.to.have.status(200);",
+                                                                                    "});",
+                                                                                    "pm.test(\u0027Reponse est un tableau JSON\u0027, function () {",
+                                                                                    "    pm.expect(Array.isArray(pm.response.json())).to.be.true;",
+                                                                                    "});"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "heures",
+                                                                                    "value":  "48"
+                                                                                }
+                                                                            ],
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/recherches/contrats/echeance?heures=48",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "recherches",
+                                                                               "contrats",
+                                                                               "echeance"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+
+                                                                 ]
+                                                  },
+                                      "name":  "[JPQL 3] Contrats arrivant a echeance sous N heures",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Statut 200 OK\u0027, function () {",
+                                                                                    "    pm.response.to.have.status(200);",
+                                                                                    "});",
+                                                                                    "pm.test(\u0027Reponse est un tableau JSON\u0027, function () {",
+                                                                                    "    pm.expect(Array.isArray(pm.response.json())).to.be.true;",
+                                                                                    "});"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/recherches/clients/top5",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "recherches",
+                                                                               "clients",
+                                                                               "top5"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+
+                                                                 ]
+                                                  },
+                                      "name":  "[JPQL 4] Top 5 des clients par nombre de reservations",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Statut 200 OK\u0027, function () {",
+                                                                                    "    pm.response.to.have.status(200);",
+                                                                                    "});",
+                                                                                    "pm.test(\u0027Reponse contient au maximum 5 clients\u0027, function () {",
+                                                                                    "    var json = pm.response.json();",
+                                                                                    "    pm.expect(Array.isArray(json)).to.be.true;",
+                                                                                    "    pm.expect(json.length).to.be.at.most(5);",
+                                                                                    "});"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  }
+                              ]
                  }
              ],
     "variable":  [
